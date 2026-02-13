@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Valentine</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ================= BACKGROUND ================= */
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      900px 900px at 50% 80%,
+      rgba(255, 60, 120, 0.55),
+      rgba(255, 40, 40, 0.35),
+      rgba(120, 0, 0, 0.2),
+      rgba(0, 0, 0, 0.95)
+    ),
+    #000;
+  color: #fff;
+  font-family: Helvetica, Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(
+      600px 600px at 30% 85%,
+      rgba(255, 0, 90, 0.25),
+      transparent 60%
+    ),
+    radial-gradient(
+      500px 500px at 70% 90%,
+      rgba(255, 120, 0, 0.25),
+      transparent 65%
+    );
+  animation: ambient 18s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes ambient {
+  from { opacity: 0.7; filter: blur(0px); }
+  to   { opacity: 1; filter: blur(18px); }
+}
+
+/* ================= HEART ================= */
+.heart-container {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 130px;
+  height: 130px;
+  cursor: pointer;
+  z-index: 6; /* starts above text */
+  transition: opacity 0.6s ease, z-index 0.6s ease;
+}
+
+.heart-container.behind {
+  z-index: 1;
+  opacity: 0.55;
+}
+
+.heart {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(255, 80, 80, 0.95),
+    rgba(170, 0, 0, 0.6),
+    rgba(100, 0, 0, 0.25)
+  );
+  transform: rotate(-45deg);
+  border-radius: 22px;
+  animation: pulse 4s ease-in-out infinite;
+  box-shadow:
+    0 0 25px rgba(255,0,0,0.35),
+    0 0 70px rgba(255,0,0,0.2);
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: inherit;
+  border-radius: 50%;
+}
+
+.heart::before { top: -50%; left: 0; }
+.heart::after  { left: 50%; top: 0; }
+
+@keyframes pulse {
+  0%,100% {
+    transform: rotate(-45deg) scale(1);
+  }
+  50% {
+    transform: rotate(-45deg) scale(1.06);
+  }
+}
+
+.heart-container.active .heart {
+  animation: none;
+  transform: rotate(-45deg) scale(1.12);
+  box-shadow:
+    0 0 70px rgba(255,0,0,0.9),
+    0 0 160px rgba(255,0,0,0.45);
+}
+
+/* ================= CONTENT ================= */
+main {
+  max-width: 720px;
+  margin: auto;
+  padding: 240px 24px 160px;
+  text-align: center;
+  position: relative;
+  z-index: 3; /* always above heart when scrolled */
+}
+
+section {
+  margin-bottom: 160px;
+  opacity: 0;
+  transform: translateY(70px);
+  transition: all 1.2s ease;
+}
+
+section.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+h1 {
+  font-size: 42px;
+  font-weight: 500;
+  margin-bottom: 22px;
+}
+
+p {
+  font-size: 18px;
+  line-height: 1.9;
+  margin-bottom: 14px;
+  color: rgba(255,255,255,0.88);
+}
+
+.divider {
+  width: 44px;
+  height: 2px;
+  background: rgba(255,255,255,0.35);
+  margin: 40px auto;
+}
+
+/* ================= CLICK GLOW ================= */
+.click-glow {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(255, 60, 60, 0.5),
+    rgba(255, 60, 60, 0.25),
+    rgba(255, 60, 60, 0)
+  );
+  transform: translate(-50%, -50%) scale(1);
+  animation: glow 1.2s ease-out forwards;
+  z-index: 2;
+}
+
+@keyframes glow {
+  from { opacity: 0.6; transform: translate(-50%,-50%) scale(1); }
+  to   { opacity: 0; transform: translate(-50%,-50%) scale(9); }
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 480px) {
+  h1 { font-size: 34px; }
+  p { font-size: 16px; }
+  section { margin-bottom: 120px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="heart-container" id="heart">
+  <div class="heart"></div>
+</div>
+
+<main>
+
+<section>
+  <h1>Hey Bhavya.</h1>
+  <p>Happy Valentine’s Day.</p>
+  <p>I know this isn’t flowers or chocolate…</p>
+  <p>but it is me, trying in my own way hehe.</p>
+</section>
+
+<section>
+  <p>I don’t say everything out loud.</p>
+  <p>But you should know this,</p>
+  <p>having you around</p>
+  <p>makes ordinary days feel lighter.</p>
+  <p>And that’s not nothing.</p>
+</section>
+
+<section>
+  <p>I love how you are.</p>
+  <p>Not the idea of you.</p>
+  <p>Not a perfect version.</p>
+  <p>Just you, as you are, on normal days.</p>
+  <p>That’s the part that stays.</p>
+</section>
+
+<section>
+  <p>Some days are loud.</p>
+  <p>Some days are heavy.</p>
+  <p>But with you, even silence</p>
+  <p>feels comfortable and cozy… not empty.</p>
+  <p>I really appreciate that.</p>
+</section>
+
+<section>
+  <p>So yeah—</p>
+   <p>It's our first Valentine’s Day</p>
+  <p>And this is my Valentine’s thing.</p>
+  <p>A small corner of the internet</p>
+  <p>that says:</p>
+  <div class="divider"></div>
+  <p>I love you.🤍</p>
+  
+</section>
+
+</main>
+
+<script>
+/* Scroll reveal */
+const sections = document.querySelectorAll("section");
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add("show");
+  });
+}, { threshold: 0.3 });
+sections.forEach(section => observer.observe(section));
+
+/* Heart interaction */
+const heart = document.getElementById("heart");
+heart.addEventListener("click", () => {
+  heart.classList.add("active");
+  setTimeout(() => heart.classList.remove("active"), 800);
+});
+
+/* Heart goes behind text on scroll */
+window.addEventListener("scroll", () => {
+  if (window.scrollY > 120) {
+    heart.classList.add("behind");
+  } else {
+    heart.classList.remove("behind");
+  }
+});
+
+/* Click glow */
+document.addEventListener("click", e => {
+  const glow = document.createElement("div");
+  glow.className = "click-glow";
+  glow.style.left = e.clientX + "px";
+  glow.style.top  = e.clientY + "px";
+  document.body.appendChild(glow);
+  setTimeout(() => glow.remove(), 1200);
+});
+</script>
+
+</body>
+</html>
